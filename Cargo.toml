@@ -7,6 +7,9 @@ edition = "2021"
 macroquad = "0.4"
 
 [package.metadata.android]
+android_version = 29
+target_sdk_version = 29
+min_sdk_version = 21
 package_name = "com.example.flappy"
 label = "Flappy Bird"
 version_code = 1
