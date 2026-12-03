@@ -6,7 +6,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build APK
-        run: docker run --rm -v "$(pwd)":/root/src -w /root/src notfl3/cargo-apk cargo quad-apk build
+        run: |
+          docker run --rm -v "$(pwd)":/root/src -w /root/src notfl3/cargo-apk sh -c "
+            rustc --version &&
+            cargo update -p fontdue --precise 0.9.2 &&
+            cargo quad-apk build"
       - uses: actions/upload-artifact@v4
         with:
           name: flappy-apk
